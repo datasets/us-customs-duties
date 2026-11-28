@@ -1,6 +1,6 @@
 US federal customs duties by month from March 2015 to October 2026: what US Customs collected (gross receipts), what it paid back (refunds) and the difference (net receipts), for each month and for the fiscal year to date. Amounts are in US dollars to the cent, as served by the Treasury Fiscal Data API. The source is the Customs Duties line of the Monthly Treasury Statement (MTS), Table 4, Receipts of the U.S. Government, published by the US Treasury's Bureau of the Fiscal Service. A second file gives complete fiscal-year totals for FY2014 to FY2026.
 
-This is a frozen snapshot taken on 2026-11-28; the latest statement in it covers October 2026 (the first month of FY2027). Treasury publishes a new statement each month (the November 2026 statement was due on 10 December 2026), so the live series runs on past this snapshot.
+This is a frozen snapshot taken on 2026-11-28; the latest statement in it covers October 2026 (the first month of FY2027). Treasury publishes a new statement each month (as of retrieval, the November 2026 statement was scheduled for 10 December 2026), so the live series runs on past this snapshot.
 
 ## What stands out
 
@@ -14,7 +14,7 @@ The timing follows the Supreme Court's decision of 20 February 2026 in Learning 
 
 ### data/customs-duties-monthly.csv
 
-One row per monthly statement, March 2015 to October 2026 (140 rows, no gaps). March 2015 is the earliest month Fiscal Data serves for Table 4 in machine-readable form; earlier statements exist only as PDFs.
+One row per monthly statement, March 2015 to October 2026 (140 rows, no gaps). March 2015 is the earliest month Fiscal Data serves for Table 4 in machine-readable form; earlier statements are not in this dataset.
 
 - `month`: calendar month the statement covers, YYYY-MM.
 - `record_date`: last day of that month (Fiscal Data's record date). Each statement is released about eight business days after the month ends.
@@ -34,7 +34,7 @@ One row per complete fiscal year, FY2014 to FY2026 (13 rows): `fiscal_year`, `gr
 - **Cash, not liability.** These are cash receipts and refunds in the month Treasury records them. A refund paid in one month may be for duties collected months earlier, so a negative month does not mean imports or tariff rates fell that month.
 - **One line for all customs duties.** The figures cover every customs duty and every refund reason together; the table cannot split tariffs by legal authority, country or product.
 - **Units.** The API serves dollars and cents. The printed statements, and Fiscal Data's dataset description ("All values are reported in millions of U.S. dollars"), use millions; rounding these values to the nearest million reproduces the printed figures. We checked October 2026 and May to September 2026 against the Table 4 lines of the six printed PDF statements: every figure matched.
-- **Revisions.** Each row is the figure as first published in that month's statement. MTS does not reissue past statements, and in this series every statement's "prior fiscal year to date" columns equal the year before's published figures, so no restatement shows up. Corrections, if any, would appear in later months' flows. The year-to-date columns add up from the monthly columns to within a dollar (the largest gap is 65 cents, in December 2025).
+- **Revisions.** Each row is the figure as first published in that month's statement. In this snapshot every statement's "prior fiscal year to date" columns equal the year before's published figures, so no restatement shows up. The year-to-date columns add up from the monthly columns to within a dollar (the largest gap is 65 cents, in December 2025).
 - **Not seasonally adjusted.**
 
 ## How it was made
