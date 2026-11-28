@@ -1,0 +1,12 @@
+{
+  "retrieved": "2026-11-28",
+  "files": [
+    {
+      "name": "mts-table-4-customs-duties.json",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_4?filter=classification_desc:eq:Customs%20Duties&sort=record_date&page%5Bsize%5D=1000",
+      "bytes": 123500,
+      "rows": 140,
+      "sha256": "63efaf68654587c7fd552c4755ae5d43f92eb1ee56b969cf416b9a5e5c00c80c"
+    }
+  ]
+}
